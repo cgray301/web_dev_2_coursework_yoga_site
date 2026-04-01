@@ -1,0 +1,48 @@
+{{> head}}
+{{> navbar}}
+
+<div class="cover-container d-flex w-100 min-vh-100 p-3 mx-auto flex-column text-center">
+
+
+    <main class="px-3 my-auto landing-content">
+
+      <h1 class="display-5 fw-bold">Welcome to Glasgow Yoga</h1>
+
+      <p class="lead mt-3">
+        Discover calm, strength, and balance with our instructor‑led yoga and mindfulness classes.
+        Browse courses, book sessions, and manage your learning journey online.
+      </p>
+
+      <p class="lead mt-3">
+        To view our upcoming courses, head over to the "View Courses" screen where you can see everything on offer. If you
+        like what you see, click "Register" to create an account and login to book a course or a single session. 
+      </p>
+
+      <div class="mt-4 d-flex flex-wrap justify-content-center gap-3">
+        {{^user}}
+          <a href="/courses" class="btn btn-primary btn-md text-center" style="width: 120px;">
+            View Courses
+          </a>
+          <a href="/register" class="btn btn-primary btn-md text-center" style="width: 120px;">
+            Register
+          </a>
+          <a href="/login" class="btn btn-primary btn-md text-center" style="width: 120px;">
+            Login
+          </a>
+        {{/user}}
+
+        {{#user}}
+          <a href="/courses" class="btn btn-primary btn-md text-center" style="width: 120px;">
+            View Courses
+          </a>
+          <a href="/logout" class="btn btn-primary btn-md text-center" style="width: 120px;">
+            Sign out
+          </a>
+        {{/user}}
+      </div>
+
+    </main>
+  
+</div>
+
+{{> footer}}

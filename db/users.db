@@ -1,0 +1,5 @@
+{"name":"Ben","email":"ben@yoga.local","role":"instructor","passwordHash":"$2b$10$ZHfT5MfF4xUpyAzvyjArO.eQDbBqEgiscO22trsEKnmN1GtfQ4dkq","_id":"2IUffk7Qb18ahz22"}
+{"name":"Ava","email":"ava@yoga.local","role":"instructor","passwordHash":"$2b$10$ZHfT5MfF4xUpyAzvyjArO.eQDbBqEgiscO22trsEKnmN1GtfQ4dkq","_id":"7ijZijFNMLpDdmFY"}
+{"name":"Chris","email":"cgray301@gcu.com","role":"student","passwordHash":"$2b$10$ZHfT5MfF4xUpyAzvyjArO.eQDbBqEgiscO22trsEKnmN1GtfQ4dkq","_id":"JWl85cGsgbrpmRPz"}
+{"$$indexCreated":{"fieldName":"email","unique":true,"sparse":false}}
+{"$$indexCreated":{"fieldName":"email","unique":true}}

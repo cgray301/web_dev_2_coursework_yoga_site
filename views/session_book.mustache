@@ -1,0 +1,55 @@
+{{> head}}
+{{> navbar}}
+
+<div class="container py-4">
+  <div class="card">
+    <div class="card-body">
+
+      <h1 class="form-group text-center mt-4">{{course.title}}</h1>
+      <p class="muted">
+        Level: {{course.level}} • Type: {{course.type}} {{#course.allowDropIn}}• Drop-in available{{/course.allowDropIn}}
+      </p>
+      <p>Session Details: {{session.description}}</p>
+      <p class="muted">Session Dates/Times Dates: {{session.startDate}} – {{session.endDate}}</p>
+
+      {{#errors}}
+      <div class="alert error" role="alert" aria-live="assertive">
+        <ul>
+          {{#list}}
+          <li>{{.}}</li>
+          {{/list}}
+        </ul>
+      </div>
+      {{/errors}}
+
+      <form method="post" action="/sessions/{{session.id}}/book">
+
+        <fieldset class="mb-4">
+          <legend class="h5">Booking summary</legend>
+
+          <div class="bg-light border rounded p-3">
+
+            <p class="mb-2">
+              <strong>Total cost:</strong> £{{session.price}}
+            </p>
+
+            <p class="mb-2">
+              <strong>Location:</strong> {{session.location}}
+            </p>
+
+          </div>
+        </fieldset>
+
+
+        
+    <div class="form-group text-center mt-4">
+      <button class="btn btn-primary" type="submit"> Confirm Session Booking</button>
+      <a href="/courses/{{course.id}}" class="btn btn-secondary">Cancel</a>
+    </div>
+
+      </form>
+
+  </div>
+  </div>
+</div>
+{{> footer}}

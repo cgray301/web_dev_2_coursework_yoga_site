@@ -1,0 +1,74 @@
+{{> head}}
+{{> navbar}}
+
+<h1 class="text-center my-4">Edit Course</h1>
+
+<div class="container" style="max-width: 700px;">
+
+<div class="text-end mb-4">
+  <a href="/admin/courses/{{course._id}}/sessions" class="btn btn-outline-secondary">
+  Manage Sessions
+</a>
+</div>
+
+  <form method="post" action="/admin/courses/{{course._id}}/edit">
+
+    <div class="mb-3">
+      <label class="form-label">Title</label>
+      <input name="title" class="form-control" required value="{{course.title}}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Level</label>
+      <input name="level" class="form-control" required value="{{course.level}}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Price of Course (£)</label>
+      <input type="number" name="priceCourse" step="0.01" min="0" class="form-control" required value="{{course.priceCourse}}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Type</label>
+      <select name="type" class="form-select">
+        <option value="WEEKLY_BLOCK" {{#course.isWeekly}}selected{{/course.isWeekly}}>Weekly Block</option>
+        <option value="WEEKEND_WORKSHOP" {{#course.isWorkshop}}selected{{/course.isWorkshop}}>Weekend Workshop</option>
+      </select>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Start Date</label>
+        <input type="date" name="startDate" class="form-control" required value="{{course.startDate}}">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">End Date</label>
+        <input type="date" name="endDate" class="form-control" required value="{{course.endDate}}">
+      </div>
+    </div>
+
+    <div class="mb-3 mt-3">
+      <label class="form-label">Allow Drop-In?</label>
+      <select name="allowDropIn" class="form-select">
+        <option value="true"  {{#course.allowDropIn}}selected{{/course.allowDropIn}}>Yes</option>
+        <option value="false" {{^course.allowDropIn}}selected{{/course.allowDropIn}}>No</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Instructor Email</label>
+      <input type="email" name="instructorEmail" class="form-control" value="{{course.instructorId}}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea name="description" class="form-control" rows="3">{{course.description}}</textarea>
+    </div>
+
+    <button class="btn btn-primary w-100">Save Changes</button>
+
+
+  </form>
+</div>
+
+{{> footer}}

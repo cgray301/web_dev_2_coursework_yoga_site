@@ -1,0 +1,42 @@
+{{> head}}
+{{> navbar}}
+
+<div class="container my-5">
+  <h1>Class List</h1>
+
+  <p>
+    <strong>Course:</strong> {{course.title}}<br>
+    <strong>Session:</strong> {{session.start}} – {{session.end}}<br>
+    <strong>Capacity:</strong> {{session.booked}} / {{session.capacity}}
+  </p>
+
+  {{#attendees.length}}
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#attendees}}
+      <tr>
+        <td>{{name}}</td>
+        <td>{{email}}</td>
+      </tr>
+      {{/attendees}}
+    </tbody>
+  </table>
+  {{/attendees.length}}
+
+  {{^attendees.length}}
+    <p class="text-muted">No attendees booked for this session.</p>
+  {{/attendees.length}}
+
+  <a href="/admin/courses/{{course._id}}/sessions"
+     class="btn btn-secondary mt-3">
+    Back to Sessions
+  </a>
+</div>
+
+{{> footer}}

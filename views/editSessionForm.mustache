@@ -1,0 +1,46 @@
+{{> head}}
+{{> navbar}}
+
+<h1 class="text-center my-4">Edit Session</h1>
+
+<div class="container" style="max-width: 700px;">
+
+  <form method="post" action="/admin/courses/{{course._id}}/sessions/{{session._id}}/edit">
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Start Date & Time</label>
+        <input type="datetime-local" name="startDateTime" class="form-control" required value="{{session.startLocal}}">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">End Date & Time</label>
+        <input type="datetime-local" name="endDateTime" class="form-control" required value="{{session.endLocal}}">
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Price of Session (£)</label>
+      <input type="number" name="price" step="0.01" min="0" class="form-control" required value="{{session.price}}">
+    </div>
+
+     <div class="mb-3">
+      <label class="form-label">Location</label>
+      <input type="text" name="location" class="form-control" required value="{{session.location}}">
+    </div>
+
+    <div class="mb-3 mt-3">
+      <label class="form-label">Capacity</label>
+      <input type="number" name="capacity" class="form-control" min="0" required value="{{session.capacity}}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea name="description" class="form-control" rows="3">{{session.description}}</textarea>
+    </div>
+
+    <button class="btn btn-primary w-100">Update Session</button>
+
+  </form>
+</div>
+
+{{> footer}}

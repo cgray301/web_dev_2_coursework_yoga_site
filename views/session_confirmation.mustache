@@ -1,0 +1,23 @@
+{{> head}}
+{{> navbar}}
+
+
+<div class="container py-4">
+  <div class="row justify-content-center g-4">
+    <div class="card shadow-sm w-100">
+      <div class="card-header">
+        Booking Confirmed
+      </div>
+      <div class="card-body">
+        <h5 class="card-title">ID: {{booking.id}}</h5>
+        <h5 class="card-title">Type: {{booking.type}}</h5>
+        <h5 class="card-title">Status: {{booking.status}}</h5>
+        <h5 class="card-title">Created: {{booking.createdAt}}</h5>
+
+        <a href="/courses" class="btn btn-primary">Back to Courses</a>
+      </div>
+    </div>  
+  </div>
+</div>  
+
+{{> footer}}

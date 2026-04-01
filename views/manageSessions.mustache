@@ -1,0 +1,69 @@
+{{> head}}
+{{> navbar}}
+
+<h1 class="text-center my-4">Manage Sessions for {{course.title}}</h1>
+
+<div class="container my-5">
+
+  <div class="text-end mb-4">
+    <a href="/admin/courses/{{course._id}}/sessions/new"
+       class="btn btn-success">
+      Add New Session
+    </a>
+  </div>
+
+  <table class="table table-striped table-hover align-middle shadow-sm">
+    <thead class="table-light">
+      <tr>
+        <th>Start</th>
+        <th>End</th>
+        <th>Capacity</th>
+        <th>Booked</th>
+        <th>Price (£)</th>
+        <th>Location</th>
+        <th class="text-center">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {{#sessions}}
+      <tr>
+        <td>{{startDisplay}}</td>
+        <td>{{endDisplay}}</td>
+        <td>{{capacity}}</td>
+        <td>{{bookedCount}}</td>
+        <td>{{price}}</td>
+        <td>{{location}}</td>
+        <td class="text-end">
+          <a href="/admin/courses/{{course._id}}/sessions/{{_id}}/edit" class="btn btn-primary btn-sm"> Edit </a>
+          <a href="/admin/sessions/{{_id}}/class-list" class="btn btn-primary btn-sm">Class List</a>
+
+          <form action="/admin/courses/{{course._id}}/sessions/{{_id}}/delete"
+                method="POST"
+                class="d-inline">
+            <button class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {{/sessions}}
+
+      {{^sessions}}
+      <tr>
+        <td colspan="5" class="text-center text-muted">
+          No sessions found.
+        </td>
+      </tr>
+      {{/sessions}}
+    </tbody>
+  </table>
+
+  <div class="mt-4">
+    <a href="/admin/courses/{{course._id}}/edit"
+       class="btn btn-secondary">
+      Back to Course
+    </a>
+  </div>
+
+</div>
+
+{{> footer}}

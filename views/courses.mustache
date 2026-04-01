@@ -1,0 +1,58 @@
+{{> head}}
+{{> navbar}}
+
+<div class="container" py-4>
+
+<h1 class="text-center" my-4">All Courses</h1>
+
+<div class="row justify-content-left g-4">
+    {{#courses}}
+
+    <div class="col-md-6 col-lg-4 d-flex">
+      <div class="card shadow-sm w-100">
+
+        <div class="card-header">
+        <h5 class="card-title">{{title}}</h5>
+        </div>
+
+        <div class="card-body">
+          {{level}} • {{type}}
+
+          <p class="card-text">{{description}}</p>
+
+          <p class="text-muted small">
+            Dates: {{startDate}} → {{endDate}}
+            <br>
+            Next: {{nextSession}}
+            <br>
+            Sessions: {{sessionsCount}}
+          </p>
+
+          <a href="/courses/{{id}}" class="btn btn-primary w-100">View &amp; Book</a>
+        </div>
+
+      </div>
+    </div>
+
+    {{/courses}}
+
+    {{^courses}}
+      <p class="text-center">No courses available yet.</p>
+    {{/courses}}
+  </div>
+
+</div>
+
+{{> footer}}
+<!-- 
+<nav class="pagination">
+  {{#pagination.hasPrev}}
+    {{pagination.prevLink}}← Previous</a>
+  {{/pagination.hasPrev}}
+
+  <span class="muted">Page {{pagination.page}} of {{pagination.totalPages}}</span>
+
+  {{#pagination.hasNext}}
+    {{pagination.nextLink}}Next →</a>
+  {{/pagination.hasNext}}
+</nav> -->

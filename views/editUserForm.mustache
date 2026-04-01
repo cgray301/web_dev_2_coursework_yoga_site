@@ -1,0 +1,30 @@
+{{> head}}
+{{> navbar}}
+
+<h1 class="text-center my-4">Edit User</h1>
+
+<div class="container" style="max-width: 700px;">
+
+  <form method="post" action="/admin/users/{{user._id}}/edit">
+
+    <div class="mb-3">
+      <label class="form-label">Name</label>
+      <input name="name" class="form-control" required value="{{user.name}}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input name="email" class="form-control" required value="{{user.email}}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Role</label>
+      <input name="role" class="form-control" required value="{{user.role}}">
+    </div>
+
+    <button class="btn btn-primary w-100">Update User</button>
+
+  </form>
+</div>
+
+{{> footer}}
